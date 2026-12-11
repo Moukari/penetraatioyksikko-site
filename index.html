@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penetraatioyksikkö – The RAP Posse | Available for Gigs Worldwide</title>
+<meta name="description" content="Penetraatioyksikkö, the RAP posse from Finland. Isosika, Silkkimuna and Genitaali-Ali. Now booking gigs worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070707; --panel:#111214; --line:#26282c;
+    --tile:#f4f4f0; --ink:#0a0a0a;
+    --blue:#1f6fe0; --blue-light:#6fb4ff; --blue-dark:#0b2f7a;
+    --muted:#b9bcc2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:#f2f2f2;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6;
+    background-image:radial-gradient(ellipse at 50% 0%, rgba(31,111,224,.18), transparent 60%);
+  }
+  a{color:var(--blue-light)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+  nav .brand{font-family:Anton,Impact,sans-serif;letter-spacing:.08em;font-size:1.05rem;color:#fff;text-decoration:none}
+  nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
+  nav a.lnk{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+  nav a.lnk:hover{color:#fff}
+
+  /* Letter tiles */
+  .tiles{display:flex;justify-content:center;gap:clamp(3px,.8vw,8px);margin:0}
+  .tiles + .tiles{margin-top:clamp(4px,1vw,10px)}
+  .tile{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:clamp(30px,8.2vw,86px);height:clamp(36px,9.6vw,100px);
+    background:var(--tile);color:var(--ink);
+    font-family:Anton,Impact,"Arial Black",sans-serif;
+    font-size:clamp(22px,6vw,66px);line-height:1;
+    border-radius:3px;
+    box-shadow:0 4px 0 #9a9a94, 0 8px 18px rgba(0,0,0,.6);
+    transform:rotate(var(--r)) translateY(var(--dy));
+    border:1px solid #d9d9d2;
+  }
+
+  header.hero{text-align:center;padding:28px 0 40px}
+  .posse{
+    font-family:"Permanent Marker",cursive;color:var(--blue-light);
+    font-size:clamp(1.6rem,5vw,3rem);margin:0 0 18px;letter-spacing:.04em;
+    text-shadow:0 0 18px rgba(31,111,224,.55);
+  }
+  h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .grenade{width:clamp(180px,38vw,300px);height:auto;margin:26px auto 6px;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.7))}
+  .tagline{font-size:clamp(1.05rem,2.4vw,1.4rem);color:#e6e6e6;max-width:680px;margin:18px auto 26px}
+  .tagline strong{color:#fff}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:6px;font-weight:800;text-decoration:none;
+    letter-spacing:.04em;text-transform:uppercase;font-size:.95rem;border:2px solid transparent;
+  }
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 20px rgba(31,111,224,.45)}
+  .btn-primary:hover{background:#2b7df0}
+  .btn-ghost{border-color:#fff;color:#fff}
+  .btn-ghost:hover{background:#fff;color:#000}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{
+    font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;
+    font-size:clamp(1.9rem,5vw,3rem);margin:0 0 10px;text-align:center;
+  }
+  h2 .accent{color:var(--blue-light)}
+  .lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 34px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 20px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--blue-dark),var(--blue-light))}
+  .avatar{
+    width:84px;height:84px;margin:8px auto 14px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--blue-light), var(--blue) 55%, var(--blue-dark));
+    display:flex;align-items:center;justify-content:center;
+    font-family:Anton,Impact,sans-serif;font-size:2rem;color:#fff;border:3px solid #fff;
+  }
+  .avatar.tbc{background:#1c1e22;color:var(--muted);border-style:dashed;border-color:var(--muted)}
+  .card h3{margin:0;font-family:Anton,Impact,sans-serif;letter-spacing:.05em;font-size:1.7rem;text-transform:uppercase}
+  .meaning{color:var(--blue-light);font-weight:600;margin:2px 0 12px}
+  .card p{margin:0;color:#d6d8dc;font-size:.97rem}
+  .draft{display:inline-block;margin-top:14px;font-size:.78rem;color:#ffd166;border:1px dashed #ffd166;border-radius:4px;padding:2px 8px}
+
+  .gigs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+  .gig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 14px;text-align:center}
+  .gig .ico{font-size:2rem}
+  .gig h3{margin:6px 0 4px;font-size:1.1rem}
+  .gig p{margin:0;color:var(--muted);font-size:.92rem}
+  .world{
+    text-align:center;font-family:"Permanent Marker",cursive;font-size:clamp(1.2rem,3vw,1.8rem);color:#fff;margin:10px 0 0;
+  }
+
+  form.book{
+    max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 22px;
+  }
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;color:#e6e6e6}
+  input,select,textarea{
+    width:100%;padding:12px 12px;border-radius:6px;border:1px solid #3a3d43;background:#0b0c0e;color:#fff;font:inherit;margin-bottom:16px;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+  textarea{min-height:130px;resize:vertical}
+  button.btn{cursor:pointer;font-family:inherit;width:100%}
+  .note{font-size:.85rem;color:var(--muted);margin:12px 0 0;text-align:center}
+  .placeholder{color:#ffd166}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+  footer .mini .tile{width:18px;height:22px;font-size:14px;box-shadow:0 2px 0 #9a9a94}
+  footer .mini{gap:2px;margin-bottom:10px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    .gigs{grid-template-columns:repeat(2,1fr)}
+    .row{grid-template-columns:1fr;gap:0}
+  }
+  @media (max-width:420px){
+    .gigs{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top">PENETRAATIOYKSIKKÖ</a>
+    <ul>
+      <li><a class="lnk" href="#crew">The Crew</a></li>
+      <li><a class="lnk" href="#members">Members</a></li>
+      <li><a class="lnk" href="#gigs">Worldwide Gigs</a></li>
+      <li><a class="lnk" href="#book">Book Us</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="posse">The RAP Posse</p>
+    <h1 class="sr">Penetraatioyksikkö – The RAP Posse</h1>
+    <div aria-hidden="true">
+      <div class="tiles"><span class="tile" style="--r:-4deg;--dy:2px">P</span><span class="tile" style="--r:-1deg;--dy:1px">E</span><span class="tile" style="--r:-2deg;--dy:0px">N</span><span class="tile" style="--r:4deg;--dy:-2px">E</span><span class="tile" style="--r:2deg;--dy:-3px">T</span><span class="tile" style="--r:3deg;--dy:-1px">R</span><span class="tile" style="--r:1deg;--dy:3px">A</span><span class="tile" style="--r:-4deg;--dy:2px">A</span><span class="tile" style="--r:-1deg;--dy:1px">T</span><span class="tile" style="--r:-2deg;--dy:0px">I</span></div>
+      <div class="tiles"><span class="tile" style="--r:4deg;--dy:-2px">O</span><span class="tile" style="--r:2deg;--dy:-3px">Y</span><span class="tile" style="--r:3deg;--dy:-1px">K</span><span class="tile" style="--r:1deg;--dy:3px">S</span><span class="tile" style="--r:-4deg;--dy:2px">I</span><span class="tile" style="--r:-1deg;--dy:1px">K</span><span class="tile" style="--r:-2deg;--dy:0px">K</span><span class="tile" style="--r:4deg;--dy:-2px">Ö</span></div>
+    </div>
+    <svg class="grenade" viewBox="0 0 300 380" role="img" aria-label="Angry blue cartoon hand grenade">
+  <defs>
+    <radialGradient id="body" cx="38%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#6fb4ff"/>
+      <stop offset="45%" stop-color="#1f6fe0"/>
+      <stop offset="100%" stop-color="#0b2f7a"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0" x2="1">
+      <stop offset="0%" stop-color="#5b6470"/>
+      <stop offset="50%" stop-color="#c9d1da"/>
+      <stop offset="100%" stop-color="#4a525c"/>
+    </linearGradient>
+  </defs>
+  <!-- lever -->
+  <path d="M118 62 C118 30 160 22 196 30 L214 34 L206 52 L188 48 C166 44 140 48 140 66 L140 92 L118 92 Z" fill="url(#steel)" stroke="#1c2229" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M196 48 L214 250 C215 262 205 270 196 266 C188 263 186 254 186 246 L176 56 Z" fill="url(#steel)" stroke="#1c2229" stroke-width="4" stroke-linejoin="round"/>
+  <!-- ring -->
+  <circle cx="92" cy="70" r="30" fill="none" stroke="#aab3bd" stroke-width="11"/>
+  <circle cx="92" cy="70" r="30" fill="none" stroke="#2a3139" stroke-width="2"/>
+  <!-- pin -->
+  <rect x="104" y="62" width="30" height="12" rx="5" fill="#c9d1da" stroke="#1c2229" stroke-width="3"/>
+  <!-- fuse head -->
+  <rect x="112" y="78" width="62" height="46" rx="8" fill="url(#steel)" stroke="#1c2229" stroke-width="4"/>
+  <rect x="118" y="90" width="50" height="6" fill="#3a424b"/>
+  <rect x="118" y="104" width="50" height="6" fill="#3a424b"/>
+  <!-- body -->
+  <ellipse cx="146" cy="246" rx="104" ry="118" fill="url(#body)" stroke="#06183f" stroke-width="5"/>
+  <!-- pineapple grooves -->
+  <g fill="none" stroke="#0a2a66" stroke-width="4" opacity="0.75">
+    <path d="M60 190 C100 210 190 210 232 190"/>
+    <path d="M46 235 C100 258 192 258 246 235"/>
+    <path d="M52 282 C100 306 192 306 240 282"/>
+    <path d="M76 322 C110 340 182 340 216 322"/>
+    <path d="M100 136 C96 220 96 300 112 356"/>
+    <path d="M146 128 C146 220 146 320 146 364"/>
+    <path d="M192 136 C196 220 196 300 180 356"/>
+  </g>
+  <g fill="none" stroke="#7fbaff" stroke-width="2" opacity="0.35">
+    <path d="M102 140 C98 220 98 300 114 354"/>
+    <path d="M148 132 C148 220 148 320 148 362"/>
+    <path d="M62 194 C100 214 190 214 230 194"/>
+    <path d="M48 239 C100 262 192 262 244 239"/>
+  </g>
+  <!-- highlight -->
+  <ellipse cx="104" cy="196" rx="26" ry="40" transform="rotate(28 104 196)" fill="#ffffff" opacity="0.28"/>
+  <!-- face (angry) -->
+  <path d="M92 226 L140 240 L140 252 L96 244 Z" fill="#ffffff"/>
+  <path d="M196 226 L150 240 L150 252 L192 244 Z" fill="#ffffff"/>
+  <circle cx="126" cy="244" r="6" fill="#c8102e"/>
+  <circle cx="164" cy="244" r="6" fill="#c8102e"/>
+  <circle cx="126" cy="244" r="2.5" fill="#06183f"/>
+  <circle cx="164" cy="244" r="2.5" fill="#06183f"/>
+  <path d="M82 204 L146 232" stroke="#06183f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M206 204 L146 232" stroke="#06183f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M104 282 Q146 262 188 282 L184 306 Q146 292 108 306 Z" fill="#06183f"/>
+  <path d="M110 282 L118 294 L126 280 L134 293 L142 278 L150 293 L158 278 L166 293 L174 280 L182 294 L186 282 Q146 266 110 282 Z" fill="#ffffff"/>
+  <path d="M112 304 L120 296 L128 302 L136 294 L146 300 L156 294 L164 302 L172 296 L180 304 Z" fill="#ffffff"/>
+  <!-- veins / anger mark -->
+  <g stroke="#ff3b3b" stroke-width="5" stroke-linecap="round">
+    <path d="M214 170 L226 182"/><path d="M232 168 L222 184"/><path d="M212 190 L226 186"/>
+  </g>
+  <!-- sparks: pin is out -->
+  <g fill="#ffcc00" stroke="#ff6a00" stroke-width="2">
+    <path d="M60 40 L68 52 L82 50 L72 60 L78 74 L64 66 L52 74 L56 60 L44 52 L58 52 Z"/>
+  </g>
+</svg>
+    <p class="tagline"><strong>Finnish rap, armed and dangerous.</strong><br>
+      The RAP posse <strong>Penetraatioyksikkö</strong> is ready to roll out, and we're <strong>looking for gigs worldwide</strong>.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#book">Book the posse</a>
+      <a class="btn btn-ghost" href="#members">Meet the crew</a>
+    </div>
+  </header>
+
+  <section id="crew">
+    <h2>The <span class="accent">Crew</span></h2>
+    <p class="lead">Penetraatioyksikkö is a Finnish rap posse with a black T-shirt, a blue grenade and zero chill on the mic.
+      Three voices, one mission: bring the party wherever the beat drops, from Helsinki club nights to stages on the other side of the planet.</p>
+  </section>
+
+  <section id="members">
+    <h2><span class="accent">Members</span></h2>
+    <p class="lead">Three MCs. One unit.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="avatar">I</div>
+        <h3>Isosika</h3>
+        <p class="meaning">“Big Big”</p>
+        <p>The heavyweight of the posse. Big voice, big energy, big appetite for a packed dance floor. When Isosika steps up, the bass knows who's boss.</p>
+        
+      </article>
+      <article class="card">
+        <div class="avatar">S</div>
+        <h3>Silkkimuna</h3>
+        <p class="meaning">“Silk Dick”</p>
+        <p>Smooth operator. Silky flow, slick rhymes and a stage presence that slides right past every defence. The charmer of the crew.</p>
+        
+      </article>
+      <article class="card">
+        <div class="avatar">G</div>
+        <h3>Genitaali-Ali</h3>
+        <p class="meaning">“Genital Ali”</p>
+        <p>The wild card of the unit. Raw flow, cheeky punchlines and zero shame on the mic. Genitaali-Ali keeps the crowd guessing and the afterparty going.</p>
+        
+      </article>
+    </div>
+  </section>
+
+  <section id="gigs">
+    <h2>Worldwide <span class="accent">Gigs</span></h2>
+    <p class="lead">Penetraatioyksikkö is <strong>available for bookings anywhere in the world</strong>. Tell us the place and the date, and we'll bring the posse.</p>
+    <div class="gigs">
+      <div class="gig"><div class="ico">🎤</div><h3>Clubs</h3><p>Late-night sets that keep the floor moving.</p></div>
+      <div class="gig"><div class="ico">🎪</div><h3>Festivals</h3><p>Big stages, big crowds, big energy.</p></div>
+      <div class="gig"><div class="ico">🎉</div><h3>Parties</h3><p>Private parties, birthdays and celebrations.</p></div>
+      <div class="gig"><div class="ico">🌍</div><h3>Events</h3><p>Corporate events, student parties and more.</p></div>
+    </div>
+    <p class="world">Finland · Europe · Asia · The Americas · Everywhere the grenade can roll</p>
+    <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="#book">Invite us to your event</a></div>
+  </section>
+
+  <section id="book">
+    <h2>Book <span class="accent">the Posse</span></h2>
+    <p class="lead">Promoters, club owners, festival organisers and party people: send us a booking request.</p>
+    <!-- Static-host friendly: submits via the visitor's own email client to the booking address. Replace the placeholder address below (action + visible text) once known. -->
+    <form class="book" action="mailto:janilautala25@gmail.com" method="post" enctype="text/plain">
+      <div class="row">
+        <div><label for="name">Your name</label><input id="name" name="Name" type="text" required autocomplete="name"></div>
+        <div><label for="email">Your email</label><input id="email" name="Email" type="email" required autocomplete="email"></div>
+      </div>
+      <div class="row">
+        <div><label for="type">Event type</label>
+          <select id="type" name="Event type">
+            <option>Club</option><option>Festival</option><option>Party</option><option>Corporate / private event</option><option>Other</option>
+          </select></div>
+        <div><label for="date">Event date</label><input id="date" name="Event date" type="date"></div>
+      </div>
+      <label for="location">Location (city, country)</label><input id="location" name="Location" type="text" placeholder="Anywhere in the world">
+      <label for="message">Message</label><textarea id="message" name="Message" placeholder="Tell us about your event"></textarea>
+      <button class="btn btn-primary" type="submit">Send booking request</button>
+      <p class="note">Booking email: <a href="mailto:janilautala25@gmail.com">janilautala25@gmail.com</a></p>
+    </form>
+  </section>
+</div>
+
+<footer>
+  <div class="tiles mini" aria-hidden="true"><span class="tile" style="--r:-1deg;--dy:1px">P</span><span class="tile" style="--r:-2deg;--dy:0px">E</span><span class="tile" style="--r:4deg;--dy:-2px">N</span><span class="tile" style="--r:2deg;--dy:-3px">E</span><span class="tile" style="--r:3deg;--dy:-1px">T</span><span class="tile" style="--r:1deg;--dy:3px">R</span><span class="tile" style="--r:-4deg;--dy:2px">A</span><span class="tile" style="--r:-1deg;--dy:1px">A</span><span class="tile" style="--r:-2deg;--dy:0px">T</span><span class="tile" style="--r:4deg;--dy:-2px">I</span><span class="tile" style="--r:2deg;--dy:-3px">O</span><span class="tile" style="--r:3deg;--dy:-1px">Y</span><span class="tile" style="--r:1deg;--dy:3px">K</span><span class="tile" style="--r:-4deg;--dy:2px">S</span><span class="tile" style="--r:-1deg;--dy:1px">I</span><span class="tile" style="--r:-2deg;--dy:0px">K</span><span class="tile" style="--r:4deg;--dy:-2px">K</span><span class="tile" style="--r:2deg;--dy:-3px">Ö</span></div>
+  <div>Penetraatioyksikkö · The RAP Posse · Available worldwide</div>
+</footer>
+</body>
+</html>
