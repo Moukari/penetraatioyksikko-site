@@ -288,7 +288,7 @@
   <section id="book">
     <h2>Book <span class="accent">the Posse</span></h2>
     <p class="lead">Promoters, club owners, festival organisers and party people: send us a booking request.</p>
-    <form class="book" action="mailto:janilautala25@gmail.com" method="post" enctype="text/plain">
+    <form class="book" id="bookform" action="mailto:janilautala25@gmail.com?subject=New%20Gig%20Order%20%E2%80%93%20Penetraatioyksikk%C3%B6" method="post" enctype="text/plain">
       <div class="row">
         <div><label for="name">Your name</label><input id="name" name="Name" type="text" required autocomplete="name"></div>
         <div><label for="email">Your email</label><input id="email" name="Email" type="email" required autocomplete="email"></div>
@@ -303,7 +303,7 @@
       <label for="location">Location (city, country)</label><input id="location" name="Location" type="text" placeholder="Anywhere in the world">
       <label for="message">Message</label><textarea id="message" name="Message" placeholder="Tell us about your event"></textarea>
       <button class="btn btn-primary" type="submit">Send booking request</button>
-      <p class="note">Booking email: <a href="mailto:janilautala25@gmail.com">janilautala25@gmail.com</a></p>
+      <p class="note">Booking email: <a href="mailto:janilautala25@gmail.com?subject=New%20Gig%20Order%20%E2%80%93%20Penetraatioyksikk%C3%B6">janilautala25@gmail.com</a></p>
     </form>
   </section>
 </div>
@@ -312,5 +312,48 @@
   <div class="flogo" aria-hidden="true">PENETRAATIOYKSIKKÖ</div>
   <div class="fsub">Penetraatioyksikkö · The RAP Posse · Available worldwide</div>
 </footer>
+<script>
+(function(){
+  var form = document.getElementById('bookform');
+  if (!form) return;
+  var TO = 'mailto:janilautala25@gmail.com';
+  var SUBJECT = 'New Gig Order \u2013 Penetraatioyksikk\u00f6';
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function niceDate(d){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    var m = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var p = d.split('-');
+    return parseInt(p[2],10) + ' ' + m[parseInt(p[1],10)-1] + ' ' + p[0];
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (form.checkValidity && !form.checkValidity()) { form.reportValidity(); return; }
+    var name = val('name'), email = val('email'), type = val('type'), date = val('date'), loc = val('location'), msg = val('message');
+    var lines = [
+      'Yo Penetraatioyksikk\u00f6!',
+      '',
+      'I\u2019m a huge Penetraatioyksikk\u00f6 fan and I\u2019d love to book you for a gig.',
+      '',
+      'Here are the details:',
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      'Event type: ' + (type || '-'),
+      'Date: ' + (date ? niceDate(date) : 'To be agreed'),
+      'Venue / City: ' + (loc || 'To be agreed'),
+      '',
+      'Message:',
+      (msg || '-').replace(/\r?\n/g, '\r\n'),
+      '',
+      'Hit me back to lock it in.',
+      '',
+      'Respect,',
+      name
+    ];
+    var body = lines.join('\r\n');
+    window.location.href = TO + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
 </body>
 </html>
