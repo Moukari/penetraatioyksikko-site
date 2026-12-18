@@ -329,27 +329,24 @@
     e.preventDefault();
     if (form.checkValidity && !form.checkValidity()) { form.reportValidity(); return; }
     var name = val('name'), email = val('email'), type = val('type'), date = val('date'), loc = val('location'), msg = val('message');
+    var kind = {
+      'Club': 'club night',
+      'Festival': 'festival',
+      'Party': 'party',
+      'Corporate / private event': 'corporate or private event',
+      'Other': 'gig'
+    }[type] || 'gig';
+    var article = /^[aeiou]/i.test(kind) ? 'an' : 'a';
+    var when = date ? 'on ' + niceDate(date) : 'on a date we can agree on';
+    var where = loc ? 'at ' + loc : "at a venue we'll sort out together";
+    var who = name || 'a fan';
     var lines = [
       'Yo Penetraatioyksikk\u00f6!',
       '',
-      'I\u2019m a huge Penetraatioyksikk\u00f6 fan and I\u2019d love to book you for a gig.',
-      '',
-      'Here are the details:',
-      '',
-      'Name: ' + name,
-      'Email: ' + email,
-      'Event type: ' + (type || '-'),
-      'Date: ' + (date ? niceDate(date) : 'To be agreed'),
-      'Venue / City: ' + (loc || 'To be agreed'),
-      '',
-      'Message:',
-      (msg || '-').replace(/\r?\n/g, '\r\n'),
-      '',
-      'Hit me back to lock it in.',
-      '',
-      'Respect,',
-      name
+      'I\u2019m a huge Penetraatioyksikk\u00f6 fan and I\u2019d love to book you for a gig. My name is ' + who + ', and I\u2019m putting together ' + article + ' ' + kind + ' ' + when + ' ' + where + '. Thousands of fans are already hyped and on their way \u2013 this one is going to be sold out for sure.'
     ];
+    if (msg) { lines.push('', msg.replace(/\r?\n/g, '\r\n')); }
+    lines.push('', 'You can reach me at ' + email + '. Hit me back and let\u2019s lock it in.', '', 'Respect,', who);
     var body = lines.join('\r\n');
     window.location.href = TO + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
   });
